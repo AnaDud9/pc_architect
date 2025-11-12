@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Практична: Архітектор ПК</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-body: #f4f7f5;
+            --card-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            --pastel-blue: #e3f2fd;
+            --pastel-green: #e8f5e9;
+            --pastel-purple: #f3e5f5;
+            --pastel-orange: #fff3e0;
+            --accent-dark: #2c3e50;
+            --text-main: #4a5568;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            line-height: 1.6;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- Header --- */
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 40px 20px;
+            background: linear-gradient(120deg, #84fab0 0%, #8fd3f4 100%);
+            border-radius: 20px;
+            color: #fff;
+            box-shadow: var(--card-shadow);
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin: 0;
+            font-weight: 800;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        header h2 {
+            font-size: 1.2em;
+            font-weight: 600;
+            opacity: 0.95;
+            margin-top: 10px;
+        }
+
+        /* --- Section Titles --- */
+        .section-title {
+            display: flex;
+            align-items: center;
+            font-size: 1.5em;
+            color: var(--accent-dark);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        .section-title span {
+            margin-right: 10px;
+        }
+
+        /* --- Intro & Tools Grid --- */
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .info-card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+        }
+
+        /* --- Tools Cards --- */
+        .tool-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-3px);
+            border-color: #8fd3f4;
+        }
+
+        .tool-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .badge-new {
+            background: #e0f7fa;
+            color: #006064;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        .badge-used {
+            background: #fff3e0;
+            color: #e65100;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        /* --- Tasks Layout --- */
+        .tasks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Адаптивна сітка */
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .task-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 25px;
+            position: relative;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            border-top: 8px solid #ccc;
+        }
+
+        .task-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Pastel Themes for Cards */
+        .theme-office { border-color: #4db6ac; background: linear-gradient(to bottom, #e0f2f1 0%, #ffffff 100px); }
+        .theme-gaming { border-color: #ff8a65; background: linear-gradient(to bottom, #fbe9e7 0%, #ffffff 100px); }
+        .theme-creative { border-color: #9575cd; background: linear-gradient(to bottom, #ede7f6 0%, #ffffff 100px); }
+        .theme-server { border-color: #7986cb; background: linear-gradient(to bottom, #e8eaf6 0%, #ffffff 100px); }
+
+        .task-title {
+            font-size: 1.3em;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: var(--accent-dark);
+        }
+
+        .task-desc {
+            font-size: 0.95em;
+            margin-bottom: 15px;
+        }
+
+        .task-reqs {
+            list-style: none;
+            padding: 0;
+            flex-grow: 1;
+        }
+
+        .task-reqs li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 8px;
+            font-size: 0.9em;
+        }
+
+        .task-reqs li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #aaa;
+            font-weight: bold;
+        }
+
+        .budget-tag {
+            display: inline-block;
+            background: rgba(0,0,0,0.05);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+            color: var(--accent-dark);
+        }
+
+        /* --- Star Task Box --- */
+        .star-challenge {
+            background: #fffde7;
+            border: 2px dashed #fbc02d;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .star-title {
+            font-size: 0.9em;
+            font-weight: 800;
+            color: #f57f17;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 5px;
+        }
+        
+        .star-text {
+            font-size: 0.85em;
+            color: #5d4037;
+        }
+
+        /* --- Footer / Submission --- */
+        .submission-area {
+            background: #fff;
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+            border: 2px solid #8fd3f4;
+        }
+
+        .google-classroom-btn {
+            display: inline-block;
+            background-color: #008d7d; /* Classroom Green-ish */
+            color: white;
+            padding: 10px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        /* Mobile Tweaks */
+        @media (max-width: 768px) {
+            .intro-grid { grid-template-columns: 1fr; }
+            header { padding: 30px 15px; }
+            header h1 { font-size: 1.8em; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>Архітектор ПК 🖥️</h1>
+            <h2>Практична робота: Добір компонентів під задачу</h2>
+        </header>
+
+        <div class="intro-grid">
+            <div class="info-card">
+                <div class="section-title"><span>🛠️</span> Оберіть інструмент</div>
+                <p style="font-size: 0.9em; margin-bottom: 15px;">Натисніть на картку, щоб відкрити конструктор:</p>
+                
+                <a href="https://ktc.ua/computer_parts/makepc/" target="_blank" class="tool-card" style="margin-bottom: 10px;">
+                    <div class="tool-header">
+                        <strong>KTC.UA</strong>
+                        <span class="badge-new">Тільки нові</span>
+                    </div>
+                    <div style="font-size: 0.85em; color: #666;">Легкий старт. Ідеально для новачків, гарантія сумісності.</div>
+                </a>
+
+                <a href="https://compx.ua/configurator-pc" target="_blank" class="tool-card">
+                    <div class="tool-header">
+                        <strong>CompX.UA</strong>
+                        <span class="badge-used">Нові + Б/В</span>
+                    </div>
+                    <div style="font-size: 0.85em; color: #666;">Можна обрати вживані деталі (дешевше, але уважно!).</div>
+                </a>
+            </div>
+
+            <div class="info-card">
+                <div class="section-title"><span>🎯</span> Твоя місія</div>
+                <p>Уяви, що ти працюєш у крутому IT-магазині. До тебе звертаються клієнти з різними потребами та гаманцями.</p>
+                <p>Твоє завдання: зібрати ПК, який ідеально вирішує проблему клієнта, не виходячи за бюджет.</p>
+                <p><strong>Обов'язково:</strong> 8 компонентів (CPU, Плата, ОЗУ, GPU*, Диск, БЖ, Корпус, Кулер).</p>
+                <p>*Для завдання Офісний "Стелс" відеокарта не треба.</p>
+            </div>
+        </div>
+
+        <div class="section-title"><span>📂</span> Обери замовлення (Варіанти)</div>
+        <p style="margin-bottom: 25px; color: #666;">Виконай один варіант на вибір. Хочеш вищу оцінку? Виконай умову із зірочкою ⭐.</p>
+
+        <div class="tasks-grid">
+
+            <article class="task-card theme-office">
+                <div class="task-title">🏢 Офісний "Стелс"</div>
+                <div class="budget-tag">Бюджет: до 15 000 грн</div>
+                <p class="task-desc">Клієнту потрібен ПК для бухгалтерії, Zoom-конференцій та роботи з таблицями Excel.</p>
+                <ul class="task-reqs">
+                    <li><strong>Відеокарта:</strong> Не потрібна (вбудована в процесор).</li>
+                    <li><strong>Швидкість:</strong> Тільки швидкий SSD (ніяких старих HDD).</li>
+                    <li><strong>Пам'ять:</strong> 16 ГБ (для багатьох відкритих вкладок).</li>
+                </ul>
+                <div class="star-challenge">
+                    <div class="star-title">⭐ Челендж: "Повна тиша"</div>
+                    <div class="star-text">Зроби цей ПК максимально тихим. Обери корпус із шумоізоляцією або дуже тихий кулер (наприклад, be quiet! або Noctua), щоб ПК не гудів в офісі.</div>
+                </div>
+            </article>
+
+            <article class="task-card theme-gaming">
+                <div class="task-title">🎮 Народний геймінг</div>
+                <div class="budget-tag">Бюджет: до 30 000 грн</div>
+                <p class="task-desc">Школяр хоче грати в CS2, Dota 2 та GTA V на високих налаштуваннях.</p>
+                <ul class="task-reqs">
+                    <li><strong>Відеокарта:</strong> Обов'язково дискретна ігрова (NVIDIA/AMD).</li>
+                    <li><strong>Баланс:</strong> Процесор має розкривати потенціал відеокарти.</li>
+                    <li><strong>Диск:</strong> Мінімум 500 ГБ SSD.</li>
+                </ul>
+                <div class="star-challenge">
+                    <div class="star-title">⭐ Челендж: "Компактність"</div>
+                    <div class="star-text">Клієнт має мало місця на столі. Збери цей ігровий ПК у корпусі формату <strong>Micro-ATX</strong> або <strong>Mini-ITX</strong> (маленький корпус і відповідна материнська плата).</div>
+                </div>
+            </article>
+
+            <article class="task-card theme-creative">
+                <div class="task-title">🎨 Студія дизайнера</div>
+                <div class="budget-tag">Бюджет: до 55 000 грн</div>
+                <p class="task-desc">Для 3D-моделювання, монтажу 4K відео та стрімінгу.</p>
+                <ul class="task-reqs">
+                    <li><strong>Потужність:</strong> Процесор мінімум на 6-8 ядер.</li>
+                    <li><strong>Пам'ять:</strong> Мінімум 32 ГБ ОЗУ.</li>
+                    <li><strong>Сховище:</strong> Два диски: швидкий SSD для системи + великий диск (HDD/SSD) для файлів.</li>
+                </ul>
+                <div class="star-challenge">
+                    <div class="star-title">⭐ Челендж: "Естетика"</div>
+                    <div class="star-text">Збери <strong>White Build</strong> (Біла збірка). Корпус, кулер, і бажано відеокарта та ОЗУ мають бути білого кольору. Це має виглядати стильно!</div>
+                </div>
+            </article>
+
+             <article class="task-card theme-server">
+                <div class="task-title">☁️ Домашня Хмара</div>
+                <div class="budget-tag">Бюджет: до 20 000 грн</div>
+                <p class="task-desc">ПК, який працюватиме 24/7 як домашній сервер для зберігання сімейних фото та кінотеатр (Plex/Jellyfin).</p>
+                <ul class="task-reqs">
+                    <li><strong>Надійність:</strong> Блок живлення із сертифікатом Gold або Bronze (не найдешевший!).</li>
+                    <li><strong>Об'єм:</strong> Головне — жорсткий диск (HDD) на 4 ТБ або більше.</li>
+                    <li><strong>Економічність:</strong> Процесор з низьким енергоспоживанням.</li>
+                </ul>
+                <div class="star-challenge">
+                    <div class="star-title">⭐ Челендж: "Безпека даних"</div>
+                    <div class="star-text">Підбери компоненти так, щоб у тебе було <strong>мінімум два</strong> HDD одного об'єму, виробника та моделі. Це необхідно для створення RAID масиву.</div>
+                </div>
+            </article>
+
+        </div>
+
+        <div class="submission-area">
+            <div class="section-title" style="justify-content: center;">✅ Фінішна пряма</div>
+            
+            <div style="text-align: left; max-width: 600px; margin: 0 auto 20px auto;">
+                <p><strong>Самоперевірка перед здачею:</strong></p>
+                <ul style="color: #555;">
+                    <li>❓ Бюджет не перевищено?</li>
+                    <li>❓ Конфігуратор пише "Сумісно"?</li>
+                    <li>❓ Ви виконали умови свого варіанту?</li>
+                </ul>
+            </div>
+
+            <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+
+            <h3>📬 Як здати роботу?</h3>
+            <p>1. У конфігураторі натисніть кнопку <strong>"Поділитися"</strong> (Share).</p>
+            <p>2. Скопіюйте отримане посилання.</p>
+            <p>3. Прикріпіть це посилання до завдання у <strong>Google Classroom</strong>.</p>
+            
+            <div style="margin-top: 20px; font-size: 0.9em; color: #888;">
+                (Скріншоти робити не обов'язково, якщо посилання працює коректно)
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
